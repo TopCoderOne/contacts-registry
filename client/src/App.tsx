@@ -1,38 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Search,
-  Plus,
-  ArrowUpDown,
-  ArrowUp,
-  ArrowDown,
-  Users,
-  Building2,
-  Mail,
-  MoreHorizontal,
-  ChevronRight,
-  ArrowLeft,
-  Edit3,
-  Trash2,
-  X,
-  RefreshCw,
-  ContactRound,
-} from "lucide-react";
+import { Search, Plus, ArrowUpDown, ArrowUp, ArrowDown, Users, Building2, Mail, MoreHorizontal, ChevronRight, ArrowLeft, Edit3, Trash2, X, RefreshCw, ContactRound } from "lucide-react";
 import { api } from "./lib/api";
 import { ContactForm } from "./components/ContactForm";
 import type { Contact, ContactInput } from "./types";
+
 const date = (v: string) =>
   new Intl.DateTimeFormat("ru-RU", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(new Date(v));
+
 const statusClass: Record<string, string> = {
   Новый: "blue",
   "В работе": "amber",
   Клиент: "green",
   Неактивен: "gray",
 };
+
 export default function App() {
   const qc = useQueryClient();
   const [q, setQ] = useState(""),
@@ -45,15 +31,18 @@ export default function App() {
     ),
     [menu, setMenu] = useState<string | null>(null),
     [notice, setNotice] = useState("");
+
   const list = useQuery({
     queryKey: ["contacts", q, sort, direction],
     queryFn: () => api.list(q, sort, direction),
   });
+
   const detail = useQuery({
     queryKey: ["contact", selected],
     queryFn: () => api.get(selected!),
     enabled: !!selected,
   });
+
   const create = useMutation({
     mutationFn: api.create,
     onSuccess: () => {
@@ -62,6 +51,7 @@ export default function App() {
       setNotice("Контакт успешно создан");
     },
   });
+
   const update = useMutation({
     mutationFn: ({ id, data }: { id: string; data: ContactInput }) =>
       api.update(id, data),
@@ -73,6 +63,7 @@ export default function App() {
       setNotice("Изменения сохранены");
     },
   });
+
   const remove = useMutation({
     mutationFn: api.remove,
     onSuccess: () => {
@@ -81,6 +72,7 @@ export default function App() {
       setNotice("Контакт удалён");
     },
   });
+
   const openDetail = (id: string) => {
     if (selected === id) return;
     setSelected(id);
@@ -88,6 +80,7 @@ export default function App() {
     url.searchParams.set("id", id);
     history.pushState({ contactId: id }, "", url);
   };
+
   const closeDetail = () => {
     if (history.state?.contactId === selected) {
       history.back();
@@ -98,18 +91,21 @@ export default function App() {
     url.searchParams.delete("id");
     history.replaceState({}, "", url);
   };
+
   useEffect(() => {
     const pop = () =>
       setSelected(new URLSearchParams(location.search).get("id"));
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
   }, []);
+
   useEffect(() => {
     if (notice) {
       const t = setTimeout(() => setNotice(""), 3200);
       return () => clearTimeout(t);
     }
   }, [notice]);
+
   const contacts = list.data ?? [];
   const stats = useMemo(
     () => ({
@@ -119,6 +115,7 @@ export default function App() {
     }),
     [contacts]
   );
+
   const toggleSort = (field: string) => {
     if (sort === field) setDirection((d) => (d === "asc" ? "desc" : "asc"));
     else {
@@ -126,11 +123,13 @@ export default function App() {
       setDirection("asc");
     }
   };
+
   const save = async (v: ContactInput) => {
     if (editing) await update.mutateAsync({ id: editing.id, data: v });
     else await create.mutateAsync(v);
   };
   const activeContact = detail.data;
+  
   return (
     <div className="app-shell">
       <aside className="sidebar">
