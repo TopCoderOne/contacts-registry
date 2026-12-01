@@ -1,1 +1,4 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/contactform.tsx","./src/components/statuspicker.tsx","./src/features/contacts/schema.test.ts","./src/features/contacts/schema.ts","./src/lib/api.ts"],"version":"5.9.3"}
+{
+    "root":["./src/app.tsx", "./src/main.tsx", "./src/types.ts", "./src/components/contactform.tsx", "./src/components/statuspicker.tsx", "./src/features/contacts/schema.test.ts", "./src/features/contacts/schema.ts", "./src/lib/api.ts"],
+    "version":"5.9.3"
+}

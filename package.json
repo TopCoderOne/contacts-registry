@@ -3,6 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "workspaces": ["client", "server"],
-  "scripts": {"dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"", "dev:server": "npm --workspace server run dev", "dev:client": "npm --workspace client run dev", "build": "npm --workspace client run build && npm --workspace server run build", "test": "npm --workspace client run test" },
-  "devDependencies": {"concurrently":"^9.1.2","typescript":"^5.7.2"}
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build && npm --workspace server run build",
+    "test": "npm --workspace client run test"
+  },
+  "devDependencies": {
+    "concurrently":"^9.1.2",
+    "typescript":"^5.7.2"
+  }
 }
